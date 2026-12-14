@@ -17,8 +17,8 @@ export function createApiClient({
 } = {}) {
   const cleanBase = baseUrl.replace(/\/+$/, "");
 
-  async function request(path, { method = "GET", token, body, signal } = {}) {
-    const headers = {};
+  async function request(path, { method = "GET", token, body, headers: extraHeaders = {}, signal } = {}) {
+    const headers = { ...extraHeaders };
     if (token) {
       headers.Authorization = `Bearer ${token}`;
     }
@@ -51,6 +51,27 @@ export function createApiClient({
   return {
     health: (signal) => request(API_ROUTES.health, { signal }),
     getLanguages: (signal) => request(API_ROUTES.languages, { signal }),
+    getSettings: (token, signal) => request(API_ROUTES.settings, { token, signal }),
+    updateSettings: (token, payload, signal) =>
+      request(API_ROUTES.settings, { method: "PUT", token, body: payload, signal }),
     getUsage: (token, signal) => request(API_ROUTES.usage, { token, signal }),
+    translate: (token, payload, signal) =>
+      request(API_ROUTES.translations, { method: "POST", token, body: payload, signal }),
+    transliterate: (token, payload, signal) =>
+      request(API_ROUTES.transliterations, { method: "POST", token, body: payload, signal }),
+    transcribe: (token, formData, { idempotencyKey, signal } = {}) =>
+      request(API_ROUTES.transcriptions, {
+        method: "POST",
+        token,
+        body: formData,
+        headers: idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {},
+        signal,
+      }),
+    cancelTranscription: (token, jobId, signal) =>
+      request(`${API_ROUTES.transcriptions}/${encodeURIComponent(jobId)}/cancel`, {
+        method: "POST",
+        token,
+        signal,
+      }),
   };
 }

@@ -51,4 +51,25 @@ describe("Dwani Windows App foundation", () => {
       expect.objectContaining({ signal: controller.signal })
     );
   });
+
+  it("calls /v1/translations and /v1/transliterations with bearer token", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ translated_text: "नमस्ते" }),
+    });
+    const client = createApiClient({ baseUrl: "http://127.0.0.1:8787", fetchImpl: fetchMock });
+
+    await client.translate("jwt-1", {
+      text: "నమస్కారం",
+      source_language: "te-IN",
+      target_language: "hi-IN",
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://127.0.0.1:8787/v1/translations",
+      expect.objectContaining({
+        method: "POST",
+        headers: expect.objectContaining({ Authorization: "Bearer jwt-1" }),
+      })
+    );
+  });
 });

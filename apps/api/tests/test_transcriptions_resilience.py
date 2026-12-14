@@ -6,10 +6,9 @@ import tempfile
 from pathlib import Path
 
 from app.audio_cleanup import TempAudioRegistry
-from app.config import Settings
+from app.config import Settings, get_settings
 from app.routes.transcriptions import get_sarvam_adapter
 from app.sarvam_client import SarvamProviderError, SarvamTranscriptionResult
-from app.usage import usage_manager
 from tests.conftest import make_pcm_wav, override_user
 
 
@@ -86,15 +85,13 @@ def test_non_retryable_error_does_not_retry_and_releases_quota(app, client):
     assert client.get("/v1/usage").json()["reserved_ms"] == 0
 
 
-def test_timeout_releases_quota_and_cleans_temp_file(app, client, monkeypatch):
+def test_timeout_releases_quota_and_cleans_temp_file(app, client):
     override_user(app, "user-timeout")
 
     class SlowSarvam:
         async def transcribe(self, _audio, *, language_code: str, mode: str = "transcribe"):
             await asyncio.sleep(0.2)
             return SarvamTranscriptionResult(transcript="Late", detected_language=language_code)
-
-    from app.config import get_settings
 
     fast_timeout = Settings(
         app_env="development",
@@ -108,6 +105,7 @@ def test_timeout_releases_quota_and_cleans_temp_file(app, client, monkeypatch):
         appwrite_api_key="",
         sarvam_api_key="",
         sarvam_timeout_seconds=0.02,
+        sarvam_live_enabled=False,
         max_audio_bytes=10485760,
         max_audio_duration_ms=30000,
         user_rpm_limit=20,
@@ -167,7 +165,6 @@ def test_startup_cleanup_protects_active_recordings_and_release_disables_retenti
     assert not stale.exists()
     assert active.exists()
 
-    # Even if retain_debug=True, release mode must delete the file.
     deleted = registry.cleanup_file(active, is_release=True, retain_debug=True)
     assert deleted is True
     assert not active.exists()

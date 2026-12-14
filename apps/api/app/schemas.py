@@ -21,6 +21,13 @@ class OutputScript(str, Enum):
     ROMAN = "roman"
 
 
+class TranslationMode(str, Enum):
+    FORMAL = "formal"
+    MODERN_COLLOQUIAL = "modern-colloquial"
+    CLASSIC_COLLOQUIAL = "classic-colloquial"
+    CODE_MIXED = "code-mixed"
+
+
 class ProcessingStatus(str, Enum):
     QUEUED = "queued"
     RECORDING = "recording"
@@ -90,8 +97,45 @@ class TranscriptionJobResponse(BaseModel):
     source_language: LanguageCode
     target_language: LanguageCode
     output_script: OutputScript
+    pipeline_steps: list[str] = Field(default_factory=list)
     raw_transcript: str | None = None
+    intermediate_text: str | None = None
     processed_text: str | None = None
     duration_ms: int = Field(ge=0)
+    sarvam_latency_ms: int | None = None
     error_code: str | None = None
     error_message: str | None = None
+
+
+class TranslationRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=1000)
+    source_language: LanguageCode
+    target_language: LanguageCode
+    output_script: OutputScript = OutputScript.NATIVE
+    mode: TranslationMode = TranslationMode.MODERN_COLLOQUIAL
+
+
+class TranslationResponse(BaseModel):
+    request_id: str
+    source_language: LanguageCode
+    target_language: LanguageCode
+    output_script: OutputScript
+    translated_text: str
+    provider: Literal["sarvam:mayura:v1"] = "sarvam:mayura:v1"
+    sarvam_latency_ms: int | None = None
+
+
+class TransliterationRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=1000)
+    source_language: LanguageCode
+    target_language: LanguageCode
+    spoken_form: bool = False
+
+
+class TransliterationResponse(BaseModel):
+    request_id: str
+    source_language: LanguageCode
+    target_language: LanguageCode
+    transliterated_text: str
+    provider: Literal["sarvam:transliterate"] = "sarvam:transliterate"
+    sarvam_latency_ms: int | None = None

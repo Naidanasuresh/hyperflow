@@ -32,4 +32,43 @@ object ApiRoutes {
     const val SETTINGS = "/v1/settings"
     const val USAGE = "/v1/usage"
     const val TRANSCRIPTIONS = "/v1/transcriptions"
+    const val TRANSLATIONS = "/v1/translations"
+    const val TRANSLITERATIONS = "/v1/transliterations"
 }
+
+data class UserSettings(
+    val defaultSourceLanguage: LanguageCode = LanguageCode.TE_IN,
+    val defaultTargetLanguage: LanguageCode = LanguageCode.TE_IN,
+    val defaultOutputScript: OutputScript = OutputScript.NATIVE,
+    val cloudAudioConsent: Boolean = false
+)
+
+data class UsageSummary(
+    val userId: String,
+    val liveBillingEnabled: Boolean,
+    val planId: String,
+    val monthlyQuotaMs: Long,
+    val usedMs: Long,
+    val reservedMs: Long,
+    val remainingMs: Long
+)
+
+data class TranscriptionResult(
+    val jobId: String,
+    val requestId: String,
+    val status: ProcessingStatus,
+    val sourceLanguage: String,
+    val targetLanguage: String,
+    val outputScript: String,
+    val rawTranscript: String?,
+    val processedText: String?,
+    val durationMs: Long,
+    val errorCode: String? = null,
+    val errorMessage: String? = null
+)
+
+class ApiException(
+    val statusCode: Int,
+    val code: String,
+    override val message: String
+) : Exception(message)

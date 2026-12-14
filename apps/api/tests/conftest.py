@@ -10,7 +10,9 @@ from fastapi.testclient import TestClient
 from app.auth import AuthenticatedUser, clear_auth_cache, require_user
 from app.db import user_store
 from app.main import create_app
+from app.rate_limit import rate_limiter
 from app.routes.transcriptions import reset_cancellation_state
+from app.schemas import UserSettingsPayload
 from app.usage import usage_manager
 
 
@@ -30,6 +32,7 @@ async def reset_state():
     clear_auth_cache()
     await user_store.reset()
     await usage_manager.reset()
+    await rate_limiter.reset()
     reset_cancellation_state()
     yield
 
@@ -44,8 +47,19 @@ def client(app):
     return TestClient(app)
 
 
-def override_user(app, user_id: str = "user-alpha", email: str = "alpha@example.com"):
+def override_user(
+    app,
+    user_id: str = "user-alpha",
+    email: str = "alpha@example.com",
+    *,
+    grant_consent: bool = True,
+):
     async def _fake_user():
+        if grant_consent:
+            await user_store.update_settings(
+                user_id,
+                UserSettingsPayload(cloud_audio_consent=True),
+            )
         return AuthenticatedUser(id=user_id, email=email, name="Alpha User")
 
     app.dependency_overrides[require_user] = _fake_user

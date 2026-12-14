@@ -19,6 +19,7 @@ class Settings:
     appwrite_api_key: str
     sarvam_api_key: str
     sarvam_timeout_seconds: float
+    sarvam_live_enabled: bool
     max_audio_bytes: int
     max_audio_duration_ms: int
     user_rpm_limit: int
@@ -65,6 +66,7 @@ def get_settings() -> Settings:
         appwrite_api_key=os.getenv("APPWRITE_API_KEY", "").strip(),
         sarvam_api_key=os.getenv("SARVAM_API_KEY", "").strip(),
         sarvam_timeout_seconds=float(os.getenv("SARVAM_TIMEOUT_SECONDS", "20")),
+        sarvam_live_enabled=_parse_bool(os.getenv("SARVAM_LIVE_ENABLED"), False),
         max_audio_bytes=int(os.getenv("MAX_AUDIO_BYTES", "10485760")),
         max_audio_duration_ms=int(os.getenv("MAX_AUDIO_DURATION_MS", "30000")),
         user_rpm_limit=int(os.getenv("USER_RPM_LIMIT", "20")),
