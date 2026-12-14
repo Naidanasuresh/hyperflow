@@ -1,0 +1,11 @@
+{
+  "name": "hyperflow-dwani",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "test:windows": "pnpm --dir apps/windows test",
+    "build:windows:web": "pnpm --dir apps/windows build",
+    "test:contracts": "node packages/shared-contracts/test/contracts.test.mjs"
+  }
+}

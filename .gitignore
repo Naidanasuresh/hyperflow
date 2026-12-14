@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Node / pnpm
+node_modules/
+dist/
+.vite/
+
+# Rust / Tauri
+target/
+*.pdb
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Temporary recordings & logs
+rec-*.wav
+*.log

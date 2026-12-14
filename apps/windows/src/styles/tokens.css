@@ -1,0 +1,25 @@
+:root {
+  --hf-bg: #0f172a;
+  --hf-surface: #1e293b;
+  --hf-border: #334155;
+  --hf-text: #f8fafc;
+  --hf-muted: #94a3b8;
+  --hf-accent: #38bdf8;
+  --hf-error: #f87171;
+  --hf-radius: 10px;
+  --hf-space-sm: 8px;
+  --hf-space-md: 16px;
+  --hf-space-lg: 24px;
+  --hf-font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--hf-font-sans);
+  background: var(--hf-bg);
+  color: var(--hf-text);
+}

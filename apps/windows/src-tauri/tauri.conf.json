@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Dwani",
+  "version": "0.1.0",
+  "identifier": "com.hyperflow.dwani.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Dwani — Hyperflow",
+        "width": 960,
+        "height": 680,
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' http://127.0.0.1:8787 https://*.appwrite.io https://sgp.cloud.appwrite.io"
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}
