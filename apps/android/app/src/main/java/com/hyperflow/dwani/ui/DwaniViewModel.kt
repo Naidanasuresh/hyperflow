@@ -85,6 +85,8 @@ class DwaniViewModel(
             _state.update { it.copy(errorMessage = "Please accept cloud audio consent first.") }
             return
         }
+        lastWavFile?.let { if (it.exists()) it.delete() }
+        lastWavFile = null
         runCatching {
             recorder.start(cacheDir)
         }.onSuccess {
@@ -124,6 +126,8 @@ class DwaniViewModel(
     fun cancelActive() {
         val jobId = _state.value.activeJobId
         recorder.cancel()
+        lastWavFile?.let { if (it.exists()) it.delete() }
+        lastWavFile = null
         apiClient.cancelActiveRequest()
         if (jobId != null) {
             viewModelScope.launch(Dispatchers.IO) {

@@ -74,6 +74,64 @@ class DwaniApiClient(
         )
     }
 
+    fun translate(
+        text: String,
+        sourceLanguage: LanguageCode,
+        targetLanguage: LanguageCode,
+        outputScript: OutputScript = OutputScript.NATIVE,
+        mode: TranslationMode = TranslationMode.MODERN_COLLOQUIAL
+    ): TranslationResult {
+        val payload = JSONObject().apply {
+            put("text", text)
+            put("source_language", sourceLanguage.code)
+            put("target_language", targetLanguage.code)
+            put("output_script", outputScript.value)
+            put("mode", mode.value)
+        }
+        val req = authorizedBuilder(ApiRoutes.TRANSLATIONS)
+            .post(payload.toString().toRequestBody(jsonMedia))
+            .build()
+        val json = executeJson(req)
+        return TranslationResult(
+            requestId = json.getString("request_id"),
+            operation = json.optString("operation").takeIf { it.isNotEmpty() && it != "null" },
+            sourceLanguage = json.getString("source_language"),
+            targetLanguage = json.getString("target_language"),
+            outputScript = json.getString("output_script"),
+            translatedText = json.getString("translated_text"),
+            provider = json.optString("provider", "sarvam:mayura:v1")
+        )
+    }
+
+    fun transliterate(
+        text: String,
+        sourceLanguage: LanguageCode,
+        targetLanguage: LanguageCode = sourceLanguage,
+        targetScript: OutputScript = OutputScript.ROMAN,
+        spokenForm: Boolean = false
+    ): TransliterationResult {
+        val payload = JSONObject().apply {
+            put("text", text)
+            put("source_language", sourceLanguage.code)
+            put("target_language", targetLanguage.code)
+            put("target_script", targetScript.value)
+            put("spoken_form", spokenForm)
+        }
+        val req = authorizedBuilder(ApiRoutes.TRANSLITERATIONS)
+            .post(payload.toString().toRequestBody(jsonMedia))
+            .build()
+        val json = executeJson(req)
+        return TransliterationResult(
+            requestId = json.getString("request_id"),
+            operation = json.optString("operation").takeIf { it.isNotEmpty() && it != "null" },
+            sourceLanguage = json.getString("source_language"),
+            targetLanguage = json.getString("target_language"),
+            outputScript = json.optString("output_script", targetScript.value),
+            transliteratedText = json.getString("transliterated_text"),
+            provider = json.optString("provider", "sarvam:transliterate")
+        )
+    }
+
     fun transcribeWav(
         wavFile: File,
         sourceLanguage: LanguageCode,
@@ -105,10 +163,12 @@ class DwaniApiClient(
             jobId = json.getString("job_id"),
             requestId = json.getString("request_id"),
             status = parseStatus(json.getString("status")),
+            operation = json.optString("operation").takeIf { it.isNotEmpty() && it != "null" },
             sourceLanguage = json.getString("source_language"),
             targetLanguage = json.getString("target_language"),
             outputScript = json.getString("output_script"),
             rawTranscript = json.optString("raw_transcript").takeIf { it.isNotEmpty() && it != "null" },
+            intermediateText = json.optString("intermediate_text").takeIf { it.isNotEmpty() && it != "null" },
             processedText = json.optString("processed_text").takeIf { it.isNotEmpty() && it != "null" },
             durationMs = json.optLong("duration_ms", 0L),
             errorCode = json.optString("error_code").takeIf { it.isNotEmpty() && it != "null" },

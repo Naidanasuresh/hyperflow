@@ -1,0 +1,1891 @@
+{
+  "version": "1.0.0",
+  "total_cases": 108,
+  "cases": [
+    {
+      "id": "HF-EVAL-001",
+      "source_language": "te-IN",
+      "target_language": "te-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "matrix_identity",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair te-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-002",
+      "source_language": "te-IN",
+      "target_language": "hi-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair te-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-003",
+      "source_language": "te-IN",
+      "target_language": "hi-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair te-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-004",
+      "source_language": "te-IN",
+      "target_language": "ta-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate_regression",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair te-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-005",
+      "source_language": "te-IN",
+      "target_language": "ta-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair te-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-006",
+      "source_language": "te-IN",
+      "target_language": "kn-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate_regression",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair te-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-007",
+      "source_language": "te-IN",
+      "target_language": "kn-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair te-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-008",
+      "source_language": "te-IN",
+      "target_language": "ml-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair te-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-009",
+      "source_language": "te-IN",
+      "target_language": "ml-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair te-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-010",
+      "source_language": "te-IN",
+      "target_language": "en-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "నేను రేపు ఉదయం 10 గంటలకు ప్రాజెక్ట్ మీటింగ్‌లో పాల్గొంటాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair te-IN -> en-IN"
+    },
+    {
+      "id": "HF-EVAL-011",
+      "source_language": "hi-IN",
+      "target_language": "te-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair hi-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-012",
+      "source_language": "hi-IN",
+      "target_language": "te-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair hi-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-013",
+      "source_language": "hi-IN",
+      "target_language": "hi-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "matrix_identity",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair hi-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-014",
+      "source_language": "hi-IN",
+      "target_language": "ta-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair hi-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-015",
+      "source_language": "hi-IN",
+      "target_language": "ta-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair hi-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-016",
+      "source_language": "hi-IN",
+      "target_language": "kn-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair hi-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-017",
+      "source_language": "hi-IN",
+      "target_language": "kn-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair hi-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-018",
+      "source_language": "hi-IN",
+      "target_language": "ml-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair hi-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-019",
+      "source_language": "hi-IN",
+      "target_language": "ml-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair hi-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-020",
+      "source_language": "hi-IN",
+      "target_language": "en-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "मैं कल सुबह 10 बजे प्रोजेक्ट मीटिंग में शामिल होऊँगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair hi-IN -> en-IN"
+    },
+    {
+      "id": "HF-EVAL-021",
+      "source_language": "ta-IN",
+      "target_language": "te-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ta-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-022",
+      "source_language": "ta-IN",
+      "target_language": "te-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair ta-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-023",
+      "source_language": "ta-IN",
+      "target_language": "hi-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ta-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-024",
+      "source_language": "ta-IN",
+      "target_language": "hi-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair ta-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-025",
+      "source_language": "ta-IN",
+      "target_language": "ta-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "matrix_identity",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ta-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-026",
+      "source_language": "ta-IN",
+      "target_language": "kn-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ta-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-027",
+      "source_language": "ta-IN",
+      "target_language": "kn-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair ta-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-028",
+      "source_language": "ta-IN",
+      "target_language": "ml-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ta-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-029",
+      "source_language": "ta-IN",
+      "target_language": "ml-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair ta-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-030",
+      "source_language": "ta-IN",
+      "target_language": "en-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "நான் நாளை காலை 10 மணிக்கு திட்டக் கூட்டத்தில் கலந்து கொள்வேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ta-IN -> en-IN"
+    },
+    {
+      "id": "HF-EVAL-031",
+      "source_language": "kn-IN",
+      "target_language": "te-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair kn-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-032",
+      "source_language": "kn-IN",
+      "target_language": "te-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair kn-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-033",
+      "source_language": "kn-IN",
+      "target_language": "hi-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair kn-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-034",
+      "source_language": "kn-IN",
+      "target_language": "hi-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair kn-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-035",
+      "source_language": "kn-IN",
+      "target_language": "ta-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair kn-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-036",
+      "source_language": "kn-IN",
+      "target_language": "ta-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair kn-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-037",
+      "source_language": "kn-IN",
+      "target_language": "kn-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "matrix_identity",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair kn-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-038",
+      "source_language": "kn-IN",
+      "target_language": "ml-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair kn-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-039",
+      "source_language": "kn-IN",
+      "target_language": "ml-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair kn-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-040",
+      "source_language": "kn-IN",
+      "target_language": "en-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10 ಗಂಟೆಗೆ ಪ್ರಾಜೆಕ್ಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair kn-IN -> en-IN"
+    },
+    {
+      "id": "HF-EVAL-041",
+      "source_language": "ml-IN",
+      "target_language": "te-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ml-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-042",
+      "source_language": "ml-IN",
+      "target_language": "te-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair ml-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-043",
+      "source_language": "ml-IN",
+      "target_language": "hi-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ml-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-044",
+      "source_language": "ml-IN",
+      "target_language": "hi-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair ml-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-045",
+      "source_language": "ml-IN",
+      "target_language": "ta-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ml-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-046",
+      "source_language": "ml-IN",
+      "target_language": "ta-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair ml-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-047",
+      "source_language": "ml-IN",
+      "target_language": "kn-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ml-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-048",
+      "source_language": "ml-IN",
+      "target_language": "kn-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair ml-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-049",
+      "source_language": "ml-IN",
+      "target_language": "ml-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "matrix_identity",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ml-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-050",
+      "source_language": "ml-IN",
+      "target_language": "en-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "ഞാൻ നാളെ രാവിലെ 10 മണിക്ക് പ്രോജക്റ്റ് മീറ്റിംഗിൽ പങ്കെടുക്കും.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair ml-IN -> en-IN"
+    },
+    {
+      "id": "HF-EVAL-051",
+      "source_language": "en-IN",
+      "target_language": "te-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair en-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-052",
+      "source_language": "en-IN",
+      "target_language": "te-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair en-IN -> te-IN"
+    },
+    {
+      "id": "HF-EVAL-053",
+      "source_language": "en-IN",
+      "target_language": "hi-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair en-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-054",
+      "source_language": "en-IN",
+      "target_language": "hi-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair en-IN -> hi-IN"
+    },
+    {
+      "id": "HF-EVAL-055",
+      "source_language": "en-IN",
+      "target_language": "ta-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair en-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-056",
+      "source_language": "en-IN",
+      "target_language": "ta-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair en-IN -> ta-IN"
+    },
+    {
+      "id": "HF-EVAL-057",
+      "source_language": "en-IN",
+      "target_language": "kn-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair en-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-058",
+      "source_language": "en-IN",
+      "target_language": "kn-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair en-IN -> kn-IN"
+    },
+    {
+      "id": "HF-EVAL-059",
+      "source_language": "en-IN",
+      "target_language": "ml-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "matrix_translate",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair en-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-060",
+      "source_language": "en-IN",
+      "target_language": "ml-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "matrix_translate_roman",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix roman pair en-IN -> ml-IN"
+    },
+    {
+      "id": "HF-EVAL-061",
+      "source_language": "en-IN",
+      "target_language": "en-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "matrix_identity",
+      "input_text": "I will attend the project meeting tomorrow at 10 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "attend",
+        "project meeting",
+        "tomorrow",
+        "10 AM"
+      ],
+      "notes": "6x6 matrix native pair en-IN -> en-IN"
+    },
+    {
+      "id": "HF-EVAL-062",
+      "source_language": "te-IN",
+      "target_language": "te-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "simple",
+      "input_text": "నేను ఈరోజు ఆఫీసుకు వెళ్తున్నాను.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "I",
+        "today",
+        "office",
+        "going"
+      ],
+      "notes": "te-IN simple evaluation case"
+    },
+    {
+      "id": "HF-EVAL-063",
+      "source_language": "te-IN",
+      "target_language": "te-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "code_switching",
+      "input_text": "ఈరోజు client call 4:30 PM కి reschedule చేయండి.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "client call",
+        "4:30 PM",
+        "reschedule"
+      ],
+      "notes": "te-IN code_switching evaluation case"
+    },
+    {
+      "id": "HF-EVAL-064",
+      "source_language": "te-IN",
+      "target_language": "te-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "tenglish",
+      "input_text": "మీటింగ్ రేపు ఉదయం 10 గంటలకు హైదరాబాద్ లో ఉంది.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "meeting",
+        "10",
+        "Hyderabad"
+      ],
+      "notes": "te-IN tenglish evaluation case"
+    },
+    {
+      "id": "HF-EVAL-065",
+      "source_language": "te-IN",
+      "target_language": "te-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "past_tense_gender",
+      "input_text": "ఆమె నిన్న ముంబై నుంచి తిరిగి వచ్చింది.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "she",
+        "yesterday",
+        "Mumbai",
+        "returned"
+      ],
+      "notes": "te-IN past_tense_gender evaluation case"
+    },
+    {
+      "id": "HF-EVAL-066",
+      "source_language": "te-IN",
+      "target_language": "te-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "question_numbers",
+      "input_text": "రూపాయలు 2,500 invoice ఎప్పుడు పంపుతారు?",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "2,500",
+        "invoice",
+        "when"
+      ],
+      "notes": "te-IN question_numbers evaluation case"
+    },
+    {
+      "id": "HF-EVAL-067",
+      "source_language": "te-IN",
+      "target_language": "te-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "negative_command",
+      "input_text": "దయచేసి ఆ ఫైల్ ఇప్పుడే డిలీట్ చేయవద్దు.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "please",
+        "do not delete",
+        "file"
+      ],
+      "notes": "te-IN negative_command evaluation case"
+    },
+    {
+      "id": "HF-EVAL-068",
+      "source_language": "hi-IN",
+      "target_language": "hi-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "simple",
+      "input_text": "मैं कल सुबह दिल्ली जा रहा हूँ।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "I",
+        "tomorrow",
+        "Delhi",
+        "going"
+      ],
+      "notes": "hi-IN simple evaluation case"
+    },
+    {
+      "id": "HF-EVAL-069",
+      "source_language": "hi-IN",
+      "target_language": "hi-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "code_switching",
+      "input_text": "कृपया 15-08-2026 से पहले project report भेज दें।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "15-08-2026",
+        "project report"
+      ],
+      "notes": "hi-IN code_switching evaluation case"
+    },
+    {
+      "id": "HF-EVAL-070",
+      "source_language": "hi-IN",
+      "target_language": "hi-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "hinglish",
+      "input_text": "हमारी टीम ने नया अपडेट आज लॉन्च किया है।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "team",
+        "update",
+        "launched"
+      ],
+      "notes": "hi-IN hinglish evaluation case"
+    },
+    {
+      "id": "HF-EVAL-071",
+      "source_language": "hi-IN",
+      "target_language": "hi-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "question",
+      "input_text": "क्या सुरेश ने आज का ईमेल चेक किया?",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "Suresh",
+        "email",
+        "today"
+      ],
+      "notes": "hi-IN question evaluation case"
+    },
+    {
+      "id": "HF-EVAL-072",
+      "source_language": "ta-IN",
+      "target_language": "ta-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "simple",
+      "input_text": "நான் நாளை காலை சென்னைக்குச் செல்கிறேன்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "I",
+        "tomorrow",
+        "Chennai",
+        "going"
+      ],
+      "notes": "ta-IN simple evaluation case"
+    },
+    {
+      "id": "HF-EVAL-073",
+      "source_language": "ta-IN",
+      "target_language": "ta-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "code_switching",
+      "input_text": "இன்று server deployment 6:00 PM க்கு நடக்கும்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "server deployment",
+        "6:00 PM"
+      ],
+      "notes": "ta-IN code_switching evaluation case"
+    },
+    {
+      "id": "HF-EVAL-074",
+      "source_language": "ta-IN",
+      "target_language": "ta-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "tanglish_regression",
+      "input_text": "தமிழ் உரை இந்தி எழுத்துக்களாக மாறக்கூடாது.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "Tamil",
+        "not Hindi"
+      ],
+      "notes": "ta-IN tanglish_regression evaluation case"
+    },
+    {
+      "id": "HF-EVAL-075",
+      "source_language": "ta-IN",
+      "target_language": "ta-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "command",
+      "input_text": "தயவுசெய்து இந்த ஆவணத்தை கவனமாகப் படிக்கவும்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "please",
+        "read carefully"
+      ],
+      "notes": "ta-IN command evaluation case"
+    },
+    {
+      "id": "HF-EVAL-076",
+      "source_language": "kn-IN",
+      "target_language": "kn-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "simple",
+      "input_text": "ನಾನು ಇಂದು ಬೆಂಗಳೂರಿನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಿದ್ದೇನೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "I",
+        "today",
+        "Bengaluru",
+        "working"
+      ],
+      "notes": "kn-IN simple evaluation case"
+    },
+    {
+      "id": "HF-EVAL-077",
+      "source_language": "kn-IN",
+      "target_language": "kn-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "code_switching",
+      "input_text": "ನಮ್ಮ budget review ಮೀಟಿಂಗ್ 3:15 PM ಗೆ ಇದೆ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "budget review",
+        "3:15 PM"
+      ],
+      "notes": "kn-IN code_switching evaluation case"
+    },
+    {
+      "id": "HF-EVAL-078",
+      "source_language": "kn-IN",
+      "target_language": "kn-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "kanglish",
+      "input_text": "ದಯವಿಟ್ಟು ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಕರೆ ಮಾಡಿ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "please",
+        "call",
+        "tomorrow morning"
+      ],
+      "notes": "kn-IN kanglish evaluation case"
+    },
+    {
+      "id": "HF-EVAL-079",
+      "source_language": "kn-IN",
+      "target_language": "kn-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "negative",
+      "input_text": "ನಾವು ಇನ್ನೂ ಅಂತಿಮ ನಿರ್ಧಾರ ತೆಗೆದುಕೊಂಡಿಲ್ಲ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "we",
+        "not yet",
+        "final decision"
+      ],
+      "notes": "kn-IN negative evaluation case"
+    },
+    {
+      "id": "HF-EVAL-080",
+      "source_language": "ml-IN",
+      "target_language": "ml-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "simple",
+      "input_text": "ഞാൻ ഇന്ന് കൊച്ചിയിൽ നിന്ന് വരുന്നു.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "I",
+        "today",
+        "Kochi",
+        "coming"
+      ],
+      "notes": "ml-IN simple evaluation case"
+    },
+    {
+      "id": "HF-EVAL-081",
+      "source_language": "ml-IN",
+      "target_language": "ml-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "code_switching",
+      "input_text": "പുതിയ release notes ഉടൻ share ചെയ്യൂ.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "release notes",
+        "share"
+      ],
+      "notes": "ml-IN code_switching evaluation case"
+    },
+    {
+      "id": "HF-EVAL-082",
+      "source_language": "ml-IN",
+      "target_language": "ml-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "malayamish",
+      "input_text": "നാളെ രാവിലെ ഒമ്പത് മണിക്ക് മീറ്റിംഗ് ഉണ്ട്.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "meeting",
+        "9 AM",
+        "tomorrow"
+      ],
+      "notes": "ml-IN malayamish evaluation case"
+    },
+    {
+      "id": "HF-EVAL-083",
+      "source_language": "ml-IN",
+      "target_language": "ml-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "plural_numbers",
+      "input_text": "അഞ്ച് പേർ ഈ പ്രോജക്റ്റിൽ പ്രവർത്തിക്കുന്നു.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "5 people",
+        "project"
+      ],
+      "notes": "ml-IN plural_numbers evaluation case"
+    },
+    {
+      "id": "HF-EVAL-084",
+      "source_language": "en-IN",
+      "target_language": "en-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "indian_english",
+      "input_text": "Kindly revert by 5:00 PM with the updated invoice for Rs. 4,500.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "5:00 PM",
+        "invoice",
+        "4,500"
+      ],
+      "notes": "en-IN indian_english evaluation case"
+    },
+    {
+      "id": "HF-EVAL-085",
+      "source_language": "en-IN",
+      "target_language": "en-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "names_dates",
+      "input_text": "Ramesh will visit Hyderabad on 20-09-2026 for the audit.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "Ramesh",
+        "Hyderabad",
+        "20-09-2026"
+      ],
+      "notes": "en-IN names_dates evaluation case"
+    },
+    {
+      "id": "HF-EVAL-086",
+      "source_language": "en-IN",
+      "target_language": "en-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "question",
+      "input_text": "Did Priya confirm the Tuesday afternoon demo slot?",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "Priya",
+        "Tuesday",
+        "demo"
+      ],
+      "notes": "en-IN question evaluation case"
+    },
+    {
+      "id": "HF-EVAL-087",
+      "source_language": "te-IN",
+      "target_language": "en-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "te_codemix_en",
+      "input_text": "ఈరోజు deployment తర్వాత server logs check చేయండి.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "deployment",
+        "server logs",
+        "check"
+      ],
+      "notes": "Regression/phenomenon case te_codemix_en"
+    },
+    {
+      "id": "HF-EVAL-088",
+      "source_language": "te-IN",
+      "target_language": "hi-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "te_codemix_hi",
+      "input_text": "మా team lead సురేష్ 2:00 PM కి call చేస్తారు.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "team lead",
+        "Suresh",
+        "2:00 PM",
+        "call"
+      ],
+      "notes": "Regression/phenomenon case te_codemix_hi"
+    },
+    {
+      "id": "HF-EVAL-089",
+      "source_language": "te-IN",
+      "target_language": "ta-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "te_ta_meaning_guard",
+      "input_text": "దయచేసి ఈ document ని వెంటనే sign చేసి పంపండి.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "document",
+        "sign",
+        "send immediately"
+      ],
+      "notes": "Regression/phenomenon case te_ta_meaning_guard"
+    },
+    {
+      "id": "HF-EVAL-090",
+      "source_language": "te-IN",
+      "target_language": "kn-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "te_kn_meaning_guard",
+      "input_text": "రేపు సాయంత్రం 5 గంటలకు ఆఫీస్ క్లోజ్ అవుతుంది.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "tomorrow evening",
+        "5 PM",
+        "office closes"
+      ],
+      "notes": "Regression/phenomenon case te_kn_meaning_guard"
+    },
+    {
+      "id": "HF-EVAL-091",
+      "source_language": "ta-IN",
+      "target_language": "ta-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "ta_roman_drift_guard",
+      "input_text": "நாளை காலை ஒன்பது மணிக்கு அலுவலகத்திற்கு வாருங்கள்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "tomorrow morning",
+        "9 AM",
+        "office"
+      ],
+      "notes": "Regression/phenomenon case ta_roman_drift_guard"
+    },
+    {
+      "id": "HF-EVAL-092",
+      "source_language": "hi-IN",
+      "target_language": "te-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "hi_te_numbers",
+      "input_text": "यह ऑर्डर 12-12-2026 को ₹1,999 में डिलीवर होगा।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "12-12-2026",
+        "1,999",
+        "deliver"
+      ],
+      "notes": "Regression/phenomenon case hi_te_numbers"
+    },
+    {
+      "id": "HF-EVAL-093",
+      "source_language": "kn-IN",
+      "target_language": "te-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "kn_te_question",
+      "input_text": "ನಿಮ್ಮ ಹೊಸ ಫೋನ್ ನಂಬರ್ ಯಾವುದು?",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "new phone number",
+        "what"
+      ],
+      "notes": "Regression/phenomenon case kn_te_question"
+    },
+    {
+      "id": "HF-EVAL-094",
+      "source_language": "ml-IN",
+      "target_language": "en-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "ml_en_negative",
+      "input_text": "ഇന്ന് മഴയുള്ളതിനാൽ യാത്ര മാറ്റിവച്ചു.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "rain today",
+        "trip postponed"
+      ],
+      "notes": "Regression/phenomenon case ml_en_negative"
+    },
+    {
+      "id": "HF-EVAL-095",
+      "source_language": "en-IN",
+      "target_language": "te-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "en_te_loanwords",
+      "input_text": "Please share the sprint dashboard link before 11:30 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "sprint dashboard link",
+        "11:30 AM"
+      ],
+      "notes": "Regression/phenomenon case en_te_loanwords"
+    },
+    {
+      "id": "HF-EVAL-096",
+      "source_language": "en-IN",
+      "target_language": "te-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "en_te_tenglish",
+      "input_text": "Please share the sprint dashboard link before 11:30 AM.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "sprint dashboard link",
+        "11:30 AM"
+      ],
+      "notes": "Regression/phenomenon case en_te_tenglish"
+    },
+    {
+      "id": "HF-EVAL-097",
+      "source_language": "te-IN",
+      "target_language": "ml-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "te_ml_gender",
+      "input_text": "అతను తన ల్యాప్‌టాప్ ఇంట్లో మర్చిపోయాడు.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "he",
+        "laptop",
+        "forgot at home"
+      ],
+      "notes": "Regression/phenomenon case te_ml_gender"
+    },
+    {
+      "id": "HF-EVAL-098",
+      "source_language": "te-IN",
+      "target_language": "te-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "te_tenglish_2",
+      "input_text": "మీరు భోజనం చేశారా లేదా?",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "meal",
+        "had or not"
+      ],
+      "notes": "Regression/phenomenon case te_tenglish_2"
+    },
+    {
+      "id": "HF-EVAL-099",
+      "source_language": "hi-IN",
+      "target_language": "hi-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "hi_hinglish_2",
+      "input_text": "आज मौसम बहुत अच्छा है।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "today",
+        "weather",
+        "good"
+      ],
+      "notes": "Regression/phenomenon case hi_hinglish_2"
+    },
+    {
+      "id": "HF-EVAL-100",
+      "source_language": "kn-IN",
+      "target_language": "kn-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "kn_kanglish_2",
+      "input_text": "ನೀವು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತಿದ್ದೀರಿ?",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "you",
+        "where",
+        "going"
+      ],
+      "notes": "Regression/phenomenon case kn_kanglish_2"
+    },
+    {
+      "id": "HF-EVAL-101",
+      "source_language": "ml-IN",
+      "target_language": "ml-IN",
+      "operation": "transliterate",
+      "expected_script": "roman",
+      "category": "ml_malayamish_2",
+      "input_text": "നിങ്ങൾക്ക് സുഖമാണോ?",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "how are you"
+      ],
+      "notes": "Regression/phenomenon case ml_malayamish_2"
+    },
+    {
+      "id": "HF-EVAL-102",
+      "source_language": "ta-IN",
+      "target_language": "hi-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "ta_hi_native",
+      "input_text": "இந்த வார இறுதியில் நாம் சந்திக்கலாம்.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "this weekend",
+        "we can meet"
+      ],
+      "notes": "Regression/phenomenon case ta_hi_native"
+    },
+    {
+      "id": "HF-EVAL-103",
+      "source_language": "te-IN",
+      "target_language": "en-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "te_en_future",
+      "input_text": "వచ్చే నెలలో కొత్త బ్రాంచ్ ప్రారంభమవుతుంది.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "next month",
+        "new branch",
+        "will open"
+      ],
+      "notes": "Regression/phenomenon case te_en_future"
+    },
+    {
+      "id": "HF-EVAL-104",
+      "source_language": "hi-IN",
+      "target_language": "en-IN",
+      "operation": "translate",
+      "expected_script": "native",
+      "category": "hi_en_past",
+      "input_text": "उन्होंने समय पर काम पूरा कर लिया।",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "they",
+        "completed work",
+        "on time"
+      ],
+      "notes": "Regression/phenomenon case hi_en_past"
+    },
+    {
+      "id": "HF-EVAL-105",
+      "source_language": "te-IN",
+      "target_language": "te-IN",
+      "operation": "identity",
+      "expected_script": "native",
+      "category": "te_codemix_3",
+      "input_text": "బ్యాంక్ account balance ₹15,400 ఉంది.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "bank account balance",
+        "15,400"
+      ],
+      "notes": "Regression/phenomenon case te_codemix_3"
+    },
+    {
+      "id": "HF-EVAL-106",
+      "source_language": "te-IN",
+      "target_language": "ta-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "te_ta_roman",
+      "input_text": "మనం కలిసి లంచ్ చేద్దాం.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "together",
+        "lunch"
+      ],
+      "notes": "Regression/phenomenon case te_ta_roman"
+    },
+    {
+      "id": "HF-EVAL-107",
+      "source_language": "te-IN",
+      "target_language": "kn-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "te_kn_roman",
+      "input_text": "మనం కలిసి లంచ్ చేద్దాం.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "together",
+        "lunch"
+      ],
+      "notes": "Regression/phenomenon case te_kn_roman"
+    },
+    {
+      "id": "HF-EVAL-108",
+      "source_language": "te-IN",
+      "target_language": "ml-IN",
+      "operation": "translate_and_transliterate",
+      "expected_script": "roman",
+      "category": "te_ml_roman",
+      "input_text": "మనం కలిసి లంచ్ చేద్దాం.",
+      "expected_output": "PENDING_HUMAN_REVIEW",
+      "review_status": "PENDING_HUMAN_REVIEW",
+      "semantic_critical_elements": [
+        "together",
+        "lunch"
+      ],
+      "notes": "Regression/phenomenon case te_ml_roman"
+    }
+  ]
+}

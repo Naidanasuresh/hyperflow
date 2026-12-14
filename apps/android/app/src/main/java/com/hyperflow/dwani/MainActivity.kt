@@ -14,6 +14,7 @@ import com.hyperflow.dwani.ui.DwaniViewModel
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PcmWavAudioRecorder.cleanupStaleRecordings(cacheDir)
         val authStore = InMemoryAuthSessionStore()
         val apiClient = DwaniApiClient(
             baseUrl = "http://10.0.2.2:8787",

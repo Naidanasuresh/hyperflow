@@ -1,10 +1,11 @@
-"""Transcription endpoint with consent, rate limiting, pipeline routing, and cleanup."""
+"""Transcription endpoint with authoritative LanguageRouter, ScriptValidator, and cleanup."""
 from __future__ import annotations
 
 import asyncio
 import tempfile
 import uuid
 from pathlib import Path
+from typing import Awaitable, Callable, TypeVar
 
 from fastapi import APIRouter, Depends, File, Form, Header, Request, UploadFile
 
@@ -13,6 +14,12 @@ from app.auth import AuthenticatedUser, require_user
 from app.config import Settings, get_settings
 from app.db import user_store
 from app.errors import ApiError
+from app.language_engine import (
+    OperationType,
+    language_router,
+    normalize_text_safely,
+    script_validator,
+)
 from app.rate_limit import rate_limiter
 from app.sarvam_client import (
     SarvamAdapter,
@@ -30,6 +37,7 @@ from app.usage import usage_manager
 router = APIRouter(prefix="/v1/transcriptions", tags=["transcriptions"])
 
 _cancelled_jobs: set[tuple[str, str]] = set()
+_T = TypeVar("_T")
 
 
 def get_sarvam_adapter(settings: Settings = Depends(get_settings)) -> SarvamAdapter:
@@ -38,20 +46,6 @@ def get_sarvam_adapter(settings: Settings = Depends(get_settings)) -> SarvamAdap
         timeout_seconds=settings.sarvam_timeout_seconds,
         live_enabled=settings.sarvam_live_enabled,
     )
-
-
-def select_pipeline_steps(
-    source_language: LanguageCode,
-    target_language: LanguageCode,
-    output_script: OutputScript,
-) -> list[str]:
-    """Select the shortest valid Sarvam processing pipeline."""
-    if source_language == target_language:
-        if output_script == OutputScript.ROMAN and source_language != LanguageCode.EN_IN:
-            return ["asr", "transliterate"]
-        return ["asr"]
-    # Mayura v1 supports output_script="roman" directly, avoiding an extra transliterate call.
-    return ["asr", "translate"]
 
 
 def mark_job_cancelled(user_id: str, job_id: str) -> None:
@@ -64,6 +58,37 @@ def is_job_cancelled(user_id: str, job_id: str) -> bool:
 
 def reset_cancellation_state() -> None:
     _cancelled_jobs.clear()
+
+
+async def _call_with_retry(
+    op: Callable[[], Awaitable[_T]],
+    *,
+    timeout_seconds: float,
+    max_attempts: int = 3,
+    is_cancelled: Callable[[], bool] | None = None,
+) -> _T | None:
+    """Execute a Sarvam call with bounded retries on transient errors only."""
+    last_error: SarvamProviderError | None = None
+    for attempt in range(1, max_attempts + 1):
+        if is_cancelled and is_cancelled():
+            return None
+        try:
+            return await asyncio.wait_for(op(), timeout=timeout_seconds)
+        except asyncio.TimeoutError:
+            last_error = SarvamProviderError(
+                "SARVAM_TIMEOUT",
+                "The speech provider timed out.",
+                status_code=504,
+                retryable=True,
+            )
+        except SarvamProviderError as exc:
+            last_error = exc
+            if not exc.retryable:
+                break
+        if attempt < max_attempts:
+            await asyncio.sleep(0.01)
+    assert last_error is not None
+    raise last_error
 
 
 @router.post("/{job_id}/cancel")
@@ -82,6 +107,7 @@ async def create_transcription(
     source_language: LanguageCode = Form(LanguageCode.TE_IN),
     target_language: LanguageCode = Form(LanguageCode.TE_IN),
     output_script: OutputScript = Form(OutputScript.NATIVE),
+    asr_mode: str = Form("transcribe"),
     job_id: str | None = Form(None),
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
     user: AuthenticatedUser = Depends(require_user),
@@ -103,9 +129,10 @@ async def create_transcription(
         if cached is not None:
             return TranscriptionJobResponse(**cached)
 
+    plan = language_router.route_speech(source_language, target_language, output_script)
+    pipeline_steps = list(plan.pipeline_steps)
     resolved_job_id = (job_id or str(uuid.uuid4())).strip()
     request_id = getattr(request.state, "request_id", str(uuid.uuid4()))
-    pipeline_steps = select_pipeline_steps(source_language, target_language, output_script)
 
     audio_bytes = await file.read()
     wav_meta = validate_audio_upload(
@@ -127,174 +154,175 @@ async def create_transcription(
         duration_ms=wav_meta.duration_ms,
     )
 
+    def cancelled() -> bool:
+        return is_job_cancelled(user.id, resolved_job_id)
+
+    def cancelled_response() -> TranscriptionJobResponse:
+        return TranscriptionJobResponse(
+            job_id=resolved_job_id,
+            request_id=request_id,
+            idempotency_key=idempotency_key,
+            status=ProcessingStatus.CANCELLED,
+            operation=plan.operation.value,
+            source_language=source_language,
+            target_language=target_language,
+            output_script=output_script,
+            pipeline_steps=pipeline_steps,
+            duration_ms=wav_meta.duration_ms,
+        )
+
     try:
-        if is_job_cancelled(user.id, resolved_job_id):
+        if cancelled():
             await usage_manager.release(reservation.reservation_id)
-            return TranscriptionJobResponse(
-                job_id=resolved_job_id,
-                request_id=request_id,
-                idempotency_key=idempotency_key,
-                status=ProcessingStatus.CANCELLED,
-                source_language=source_language,
-                target_language=target_language,
-                output_script=output_script,
-                pipeline_steps=pipeline_steps,
-                duration_ms=wav_meta.duration_ms,
+            return cancelled_response()
+
+        try:
+            asr_result = await _call_with_retry(
+                lambda: sarvam.transcribe(
+                    audio_bytes,
+                    language_code=source_language.value,
+                    mode=asr_mode,
+                ),
+                timeout_seconds=settings.sarvam_timeout_seconds,
+                is_cancelled=cancelled,
             )
-
-        max_attempts = 3
-        last_error: SarvamProviderError | None = None
-        asr_result = None
-
-        for attempt in range(1, max_attempts + 1):
-            if is_job_cancelled(user.id, resolved_job_id):
-                await usage_manager.release(reservation.reservation_id)
-                return TranscriptionJobResponse(
-                    job_id=resolved_job_id,
-                    request_id=request_id,
-                    idempotency_key=idempotency_key,
-                    status=ProcessingStatus.CANCELLED,
-                    source_language=source_language,
-                    target_language=target_language,
-                    output_script=output_script,
-                    pipeline_steps=pipeline_steps,
-                    duration_ms=wav_meta.duration_ms,
-                )
-            try:
-                asr_result = await asyncio.wait_for(
-                    sarvam.transcribe(
-                        audio_bytes,
-                        language_code=source_language.value,
-                        mode="transcribe",
-                    ),
-                    timeout=settings.sarvam_timeout_seconds,
-                )
-                break
-            except asyncio.TimeoutError:
-                last_error = SarvamProviderError(
-                    "SARVAM_TIMEOUT",
-                    "The speech provider timed out.",
-                    status_code=504,
-                    retryable=True,
-                )
-            except SarvamProviderError as exc:
-                last_error = exc
-                if not exc.retryable:
-                    break
-            if attempt < max_attempts:
-                await asyncio.sleep(0.01)
-
-        if is_job_cancelled(user.id, resolved_job_id):
+        except SarvamProviderError as exc:
             await usage_manager.release(reservation.reservation_id)
-            return TranscriptionJobResponse(
-                job_id=resolved_job_id,
-                request_id=request_id,
-                idempotency_key=idempotency_key,
-                status=ProcessingStatus.CANCELLED,
-                source_language=source_language,
-                target_language=target_language,
-                output_script=output_script,
-                pipeline_steps=pipeline_steps,
-                duration_ms=wav_meta.duration_ms,
-            )
+            raise ApiError(exc.status_code, exc.code, exc.message) from None
 
-        if asr_result is None:
+        if asr_result is None or cancelled():
             await usage_manager.release(reservation.reservation_id)
-            assert last_error is not None
-            raise ApiError(last_error.status_code, last_error.code, last_error.message)
+            return cancelled_response()
 
         await usage_manager.commit(reservation.reservation_id, actual_ms=wav_meta.duration_ms)
-        raw_transcript = asr_result.transcript
+        raw_transcript = normalize_text_safely(asr_result.transcript)
+        intermediate_text: str | None = None
         processed_text = raw_transcript
         total_latency_ms = asr_result.sarvam_api_latency_ms or 0
 
-        # Downstream translation or transliteration: preserve raw_transcript on failure.
-        if pipeline_steps == ["asr", "transliterate"]:
+        if plan.operation == OperationType.TRANSLITERATE:
+            intermediate_text = raw_transcript
             try:
-                tr_res = await asyncio.wait_for(
-                    sarvam.transliterate(
+                tr_res = await _call_with_retry(
+                    lambda: sarvam.transliterate(
                         raw_transcript,
                         source_language_code=source_language.value,
-                        target_language_code=LanguageCode.EN_IN.value,
+                        target_language_code=plan.transliterate_target_code or LanguageCode.EN_IN.value,
                     ),
-                    timeout=settings.sarvam_timeout_seconds,
+                    timeout_seconds=settings.sarvam_timeout_seconds,
+                    is_cancelled=cancelled,
                 )
-                processed_text = tr_res.transliterated_text
-                total_latency_ms += tr_res.sarvam_api_latency_ms or 0
-            except (asyncio.TimeoutError, SarvamProviderError) as exc:
-                err_code = "SARVAM_TIMEOUT" if isinstance(exc, asyncio.TimeoutError) else exc.code
-                err_msg = "Transliteration timed out; original transcript preserved." if isinstance(exc, asyncio.TimeoutError) else exc.message
-                return TranscriptionJobResponse(
+            except SarvamProviderError as exc:
+                resp = TranscriptionJobResponse(
                     job_id=resolved_job_id,
                     request_id=request_id,
                     idempotency_key=idempotency_key,
                     status=ProcessingStatus.FAILED,
+                    operation=plan.operation.value,
                     source_language=source_language,
                     target_language=target_language,
                     output_script=output_script,
                     pipeline_steps=pipeline_steps,
                     raw_transcript=raw_transcript,
+                    intermediate_text=intermediate_text,
                     processed_text=raw_transcript,
                     duration_ms=wav_meta.duration_ms,
                     sarvam_latency_ms=total_latency_ms,
-                    error_code=err_code,
-                    error_message=err_msg,
+                    error_code=exc.code,
+                    error_message=exc.message,
                 )
-        elif pipeline_steps == ["asr", "translate"]:
-            mayura_script = (
-                None
-                if target_language == LanguageCode.EN_IN
-                else ("roman" if output_script == OutputScript.ROMAN else "fully-native")
-            )
+                await usage_manager.store_idempotent_result(user.id, idempotency_key, resp.model_dump())
+                return resp
+
+            if tr_res is None or cancelled():
+                return cancelled_response()
+            processed_text = normalize_text_safely(tr_res.transliterated_text)
+            total_latency_ms += tr_res.sarvam_api_latency_ms or 0
+
+        elif plan.operation in (OperationType.TRANSLATE, OperationType.TRANSLATE_AND_TRANSLITERATE):
+            intermediate_text = raw_transcript
             try:
-                tl_res = await asyncio.wait_for(
-                    sarvam.translate(
+                tl_res = await _call_with_retry(
+                    lambda: sarvam.translate(
                         raw_transcript,
                         source_language_code=source_language.value,
                         target_language_code=target_language.value,
-                        output_script=mayura_script,
+                        output_script=plan.mayura_output_script,
                     ),
-                    timeout=settings.sarvam_timeout_seconds,
+                    timeout_seconds=settings.sarvam_timeout_seconds,
+                    is_cancelled=cancelled,
                 )
-                processed_text = tl_res.translated_text
-                total_latency_ms += tl_res.sarvam_api_latency_ms or 0
-            except (asyncio.TimeoutError, SarvamProviderError) as exc:
-                err_code = "SARVAM_TIMEOUT" if isinstance(exc, asyncio.TimeoutError) else exc.code
-                err_msg = "Translation timed out; original transcript preserved." if isinstance(exc, asyncio.TimeoutError) else exc.message
-                return TranscriptionJobResponse(
+            except SarvamProviderError as exc:
+                resp = TranscriptionJobResponse(
                     job_id=resolved_job_id,
                     request_id=request_id,
                     idempotency_key=idempotency_key,
                     status=ProcessingStatus.FAILED,
+                    operation=plan.operation.value,
                     source_language=source_language,
                     target_language=target_language,
                     output_script=output_script,
                     pipeline_steps=pipeline_steps,
                     raw_transcript=raw_transcript,
+                    intermediate_text=intermediate_text,
                     processed_text=raw_transcript,
                     duration_ms=wav_meta.duration_ms,
                     sarvam_latency_ms=total_latency_ms,
-                    error_code=err_code,
-                    error_message=err_msg,
+                    error_code=exc.code,
+                    error_message=exc.message,
                 )
+                await usage_manager.store_idempotent_result(user.id, idempotency_key, resp.model_dump())
+                return resp
+
+            if tl_res is None or cancelled():
+                return cancelled_response()
+            processed_text = normalize_text_safely(tl_res.translated_text)
+            total_latency_ms += tl_res.sarvam_api_latency_ms or 0
+
+        validation = script_validator.validate(
+            processed_text,
+            language=plan.target_language,
+            output_script=plan.target_script,
+        )
+        if not validation.valid:
+            resp = TranscriptionJobResponse(
+                job_id=resolved_job_id,
+                request_id=request_id,
+                idempotency_key=idempotency_key,
+                status=ProcessingStatus.FAILED,
+                operation=plan.operation.value,
+                source_language=source_language,
+                target_language=target_language,
+                output_script=output_script,
+                pipeline_steps=pipeline_steps,
+                raw_transcript=raw_transcript,
+                intermediate_text=intermediate_text,
+                processed_text=raw_transcript,
+                duration_ms=wav_meta.duration_ms,
+                sarvam_latency_ms=total_latency_ms,
+                error_code=validation.error_code,
+                error_message=validation.error_message,
+            )
+            await usage_manager.store_idempotent_result(user.id, idempotency_key, resp.model_dump())
+            return resp
 
         response = TranscriptionJobResponse(
             job_id=resolved_job_id,
             request_id=request_id,
             idempotency_key=idempotency_key,
             status=ProcessingStatus.COMPLETED,
+            operation=plan.operation.value,
             source_language=source_language,
             target_language=target_language,
             output_script=output_script,
             pipeline_steps=pipeline_steps,
             raw_transcript=raw_transcript,
+            intermediate_text=intermediate_text,
             processed_text=processed_text,
             duration_ms=wav_meta.duration_ms,
             sarvam_latency_ms=total_latency_ms,
         )
-        await usage_manager.store_idempotent_result(
-            user.id, idempotency_key, response.model_dump()
-        )
+        await usage_manager.store_idempotent_result(user.id, idempotency_key, response.model_dump())
         return response
     except Exception:
         await usage_manager.release(reservation.reservation_id)

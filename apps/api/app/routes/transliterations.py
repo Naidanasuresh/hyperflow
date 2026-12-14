@@ -1,4 +1,4 @@
-"""Same-language script transliteration route using Sarvam Transliterate."""
+"""Script transliteration route using LanguageRouter, ScriptValidator, and Sarvam Transliterate."""
 from __future__ import annotations
 
 import asyncio
@@ -9,6 +9,12 @@ from fastapi import APIRouter, Depends, Request
 from app.auth import AuthenticatedUser, require_user
 from app.config import Settings, get_settings
 from app.errors import ApiError
+from app.language_engine import (
+    OperationType,
+    language_router,
+    normalize_text_safely,
+    script_validator,
+)
 from app.rate_limit import rate_limiter
 from app.sarvam_client import SarvamAdapter, SarvamHttpClient, SarvamProviderError
 from app.schemas import TransliterationRequest, TransliterationResponse
@@ -35,12 +41,19 @@ async def transliterate_text(
     await rate_limiter.check_and_consume(user.id, settings.user_rpm_limit)
     request_id = getattr(request.state, "request_id", str(uuid.uuid4()))
 
-    if payload.source_language == payload.target_language:
+    plan = language_router.route_transliteration(
+        payload.source_language,
+        payload.target_language,
+        payload.target_script,
+    )
+    if plan.operation == OperationType.IDENTITY:
         return TransliterationResponse(
             request_id=request_id,
+            operation=plan.operation.value,
             source_language=payload.source_language,
             target_language=payload.target_language,
-            transliterated_text=payload.text,
+            output_script=plan.target_script,
+            transliterated_text=normalize_text_safely(payload.text),
             sarvam_latency_ms=0,
         )
 
@@ -49,7 +62,7 @@ async def transliterate_text(
             sarvam.transliterate(
                 payload.text,
                 source_language_code=payload.source_language.value,
-                target_language_code=payload.target_language.value,
+                target_language_code=plan.transliterate_target_code or payload.target_language.value,
                 spoken_form=payload.spoken_form,
             ),
             timeout=settings.sarvam_timeout_seconds,
@@ -59,10 +72,25 @@ async def transliterate_text(
     except SarvamProviderError as exc:
         raise ApiError(exc.status_code, exc.code, exc.message) from None
 
+    transliterated = normalize_text_safely(result.transliterated_text)
+    validation = script_validator.validate(
+        transliterated,
+        language=plan.target_language,
+        output_script=plan.target_script,
+    )
+    if not validation.valid:
+        raise ApiError(
+            502,
+            validation.error_code or "SCRIPT_VALIDATION_FAILED",
+            validation.error_message or "Transliterated output failed script validation.",
+        )
+
     return TransliterationResponse(
         request_id=request_id,
+        operation=plan.operation.value,
         source_language=payload.source_language,
         target_language=payload.target_language,
-        transliterated_text=result.transliterated_text,
+        output_script=plan.target_script,
+        transliterated_text=transliterated,
         sarvam_latency_ms=result.sarvam_api_latency_ms,
     )

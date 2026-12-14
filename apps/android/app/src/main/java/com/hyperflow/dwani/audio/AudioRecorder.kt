@@ -132,4 +132,17 @@ class PcmWavAudioRecorder : AudioRecorder {
             raf.write(header)
         }
     }
+
+    companion object {
+        fun cleanupStaleRecordings(cacheDir: File): Int {
+            val files = cacheDir.listFiles() ?: return 0
+            var removed = 0
+            for (file in files) {
+                if (file.isFile && file.name.startsWith("rec-") && file.name.endsWith(".wav")) {
+                    if (file.delete()) removed++
+                }
+            }
+            return removed
+        }
+    }
 }

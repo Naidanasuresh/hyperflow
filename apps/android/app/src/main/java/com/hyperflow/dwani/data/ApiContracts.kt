@@ -14,6 +14,13 @@ enum class OutputScript(val value: String) {
     ROMAN("roman")
 }
 
+enum class TranslationMode(val value: String) {
+    FORMAL("formal"),
+    MODERN_COLLOQUIAL("modern-colloquial"),
+    CLASSIC_COLLOQUIAL("classic-colloquial"),
+    CODE_MIXED("code-mixed")
+}
+
 enum class ProcessingStatus(val value: String) {
     QUEUED("queued"),
     RECORDING("recording"),
@@ -57,14 +64,36 @@ data class TranscriptionResult(
     val jobId: String,
     val requestId: String,
     val status: ProcessingStatus,
+    val operation: String? = null,
     val sourceLanguage: String,
     val targetLanguage: String,
     val outputScript: String,
     val rawTranscript: String?,
+    val intermediateText: String? = null,
     val processedText: String?,
     val durationMs: Long,
     val errorCode: String? = null,
     val errorMessage: String? = null
+)
+
+data class TranslationResult(
+    val requestId: String,
+    val operation: String? = null,
+    val sourceLanguage: String,
+    val targetLanguage: String,
+    val outputScript: String,
+    val translatedText: String,
+    val provider: String
+)
+
+data class TransliterationResult(
+    val requestId: String,
+    val operation: String? = null,
+    val sourceLanguage: String,
+    val targetLanguage: String,
+    val outputScript: String,
+    val transliteratedText: String,
+    val provider: String
 )
 
 class ApiException(

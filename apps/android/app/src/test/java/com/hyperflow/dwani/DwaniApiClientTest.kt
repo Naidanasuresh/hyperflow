@@ -38,6 +38,7 @@ class DwaniApiClientTest {
                       "job_id": "job-1",
                       "request_id": "req-1",
                       "status": "completed",
+                      "operation": "identity",
                       "source_language": "te-IN",
                       "target_language": "te-IN",
                       "output_script": "native",
@@ -71,6 +72,57 @@ class DwaniApiClientTest {
             val recorded = server.takeRequest()
             assertEquals("Bearer test-jwt", recorded.getHeader("Authorization"))
             assertEquals("idem-1", recorded.getHeader("Idempotency-Key"))
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    fun translateAndTransliterateMatchBackendContracts() {
+        val server = MockWebServer()
+        server.enqueue(
+            MockResponse().setResponseCode(200).setBody(
+                """
+                {
+                  "request_id": "req-tl",
+                  "operation": "translate",
+                  "source_language": "te-IN",
+                  "target_language": "hi-IN",
+                  "output_script": "native",
+                  "translated_text": "नमस्ते",
+                  "provider": "sarvam:mayura:v1"
+                }
+                """.trimIndent()
+            )
+        )
+        server.enqueue(
+            MockResponse().setResponseCode(200).setBody(
+                """
+                {
+                  "request_id": "req-tr",
+                  "operation": "transliterate",
+                  "source_language": "te-IN",
+                  "target_language": "te-IN",
+                  "output_script": "roman",
+                  "transliterated_text": "namaskaram",
+                  "provider": "sarvam:transliterate"
+                }
+                """.trimIndent()
+            )
+        )
+        server.start()
+        try {
+            val client = DwaniApiClient(
+                server.url("/").toString(),
+                InMemoryAuthSessionStore("test-jwt")
+            )
+            val tl = client.translate("నమస్కారం", LanguageCode.TE_IN, LanguageCode.HI_IN)
+            assertEquals("नमस्ते", tl.translatedText)
+            assertEquals("translate", tl.operation)
+
+            val tr = client.transliterate("నమస్కారం", LanguageCode.TE_IN)
+            assertEquals("namaskaram", tr.transliteratedText)
+            assertEquals("roman", tr.outputScript)
         } finally {
             server.shutdown()
         }

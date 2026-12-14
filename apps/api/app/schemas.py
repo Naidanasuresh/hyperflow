@@ -94,6 +94,7 @@ class TranscriptionJobResponse(BaseModel):
     request_id: str
     idempotency_key: str | None = None
     status: ProcessingStatus
+    operation: str | None = None
     source_language: LanguageCode
     target_language: LanguageCode
     output_script: OutputScript
@@ -117,6 +118,7 @@ class TranslationRequest(BaseModel):
 
 class TranslationResponse(BaseModel):
     request_id: str
+    operation: str | None = None
     source_language: LanguageCode
     target_language: LanguageCode
     output_script: OutputScript
@@ -129,13 +131,16 @@ class TransliterationRequest(BaseModel):
     text: str = Field(min_length=1, max_length=1000)
     source_language: LanguageCode
     target_language: LanguageCode
+    target_script: OutputScript = OutputScript.ROMAN
     spoken_form: bool = False
 
 
 class TransliterationResponse(BaseModel):
     request_id: str
+    operation: str | None = None
     source_language: LanguageCode
     target_language: LanguageCode
+    output_script: OutputScript = OutputScript.ROMAN
     transliterated_text: str
     provider: Literal["sarvam:transliterate"] = "sarvam:transliterate"
     sarvam_latency_ms: int | None = None
